@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Git Workshop</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/night.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css">
+    <style>
+        :root {
+            --r-main-font-size: 36px;
+            --r-heading1-size: 2.2em;
+            --r-heading2-size: 1.6em;
+            --r-heading3-size: 1.2em;
+        }
+
+        .reveal {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .reveal h1,
+        .reveal h2,
+        .reveal h3 {
+            font-weight: 700;
+            text-transform: none;
+        }
+
+        .reveal h1 {
+            background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reveal pre {
+            font-size: 0.55em;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .reveal pre code {
+            padding: 20px 25px;
+            border-radius: 12px;
+        }
+
+        .reveal code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .reveal ul {
+            list-style: none;
+        }
+
+        .reveal ul li::before {
+            content: "→";
+            color: #f97316;
+            font-weight: bold;
+            display: inline-block;
+            width: 1.5em;
+            margin-left: -1.5em;
+        }
+
+        .reveal .subtitle {
+            color: #a1a1aa;
+            font-size: 0.7em;
+            margin-top: 20px;
+        }
+
+        .reveal .highlight-orange {
+            color: #f97316;
+        }
+
+        .reveal .highlight-pink {
+            color: #ec4899;
+        }
+
+        .reveal .highlight-purple {
+            color: #8b5cf6;
+        }
+
+        .reveal .highlight-green {
+            color: #22c55e;
+        }
+
+        .reveal .highlight-red {
+            color: #ef4444;
+        }
+
+        .reveal .highlight-blue {
+            color: #3b82f6;
+        }
+
+        .reveal .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            text-align: left;
+        }
+
+        .reveal .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .reveal .emoji-list li::before {
+            content: none;
+        }
+
+        .reveal .emoji-list li {
+            margin-left: 0;
+        }
+
+        .reveal .warning {
+            background: rgba(239, 68, 68, 0.2);
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            text-align: left;
+        }
+
+        .reveal .tip {
+            background: rgba(34, 197, 94, 0.2);
+            border-left: 4px solid #22c55e;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            text-align: left;
+        }
+
+        .reveal .info {
+            background: rgba(59, 130, 246, 0.2);
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            text-align: left;
+        }
+
+        .reveal .branch-diagram {
+            font-family: monospace;
+            font-size: 0.6em;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        .reveal .small {
+            font-size: 0.7em;
+        }
+
+        .reveal .fragment.grow {
+            transition: transform 0.3s ease;
+        }
+
+        .reveal .progress {
+            height: 4px;
+            background: linear-gradient(90deg, #f97316, #ec4899, #8b5cf6);
+        }
+
+        .reveal .time-badge {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.5em;
+            color: #a1a1aa;
+        }
+
+        .agenda-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .agenda-time {
+            background: linear-gradient(135deg, #f97316, #ec4899);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.6em;
+            min-width: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- ==================== TITLE SLIDE ==================== -->
+            <section>
+                <h1>🚀 Advanced Git Workshop</h1>
+                <p class="subtitle">Mastering Branches, Conflicts, and Collaboration</p>
+                <p style="margin-top: 60px; font-size: 0.6em; color: #71717a;">
+                    University Computer Science Club<br>
+                    Duration: ~60 minutes
+                </p>
+            </section>
+
+            <!-- ==================== AGENDA ==================== -->
+            <section>
+                <h2>📋 Today's Agenda</h2>
+                <div style="text-align: left; max-width: 700px; margin: 0 auto;">
+                    <div class="agenda-item">
+                        <span class="agenda-time">10 min</span>
+                        <span>Multiple Feature Branches</span>
+                    </div>
+                    <div class="agenda-item">
+                        <span class="agenda-time">12 min</span>
+                        <span>Merge Conflict Resolution</span>
+                    </div>
+                    <div class="agenda-item">
+                        <span class="agenda-time">12 min</span>
+                        <span>Rebase Conflict Resolution</span>
+                    </div>
+                    <div class="agenda-item">
+                        <span class="agenda-time">8 min</span>
+                        <span>Cherry Picking</span>
+                    </div>
+                    <div class="agenda-item">
+                        <span class="agenda-time">10 min</span>
+                        <span>GitHub Etiquette</span>
+                    </div>
+                    <div class="agenda-item">
+                        <span class="agenda-time">8 min</span>
+                        <span>Git Best Practices</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PREREQUISITES ==================== -->
+            <section>
+                <h2>✅ Prerequisites</h2>
+                <p style="font-size: 0.8em; color: #a1a1aa;">Before we dive in, you should know:</p>
+                <ul style="margin-top: 30px;">
+                    <li class="fragment">Basic Git commands (init, add, commit, push, pull)</li>
+                    <li class="fragment">What branches are conceptually</li>
+                    <li class="fragment">How to create and switch branches</li>
+                    <li class="fragment">Basic understanding of remote repositories</li>
+                </ul>
+            </section>
+
+            <!-- ==================== SECTION 1: FEATURE BRANCHES ==================== -->
+            <section>
+                <section>
+                    <span class="time-badge">⏱️ ~10 min</span>
+                    <h1>🌿 Multiple Feature Branches</h1>
+                    <p class="subtitle">Working on several features simultaneously</p>
+                </section>
+
+                <section>
+                    <h2>Why Multiple Branches?</h2>
+                    <div class="two-column">
+                        <div class="card fragment">
+                            <h3 class="highlight-orange">🎯 Isolation</h3>
+                            <p class="small">Each feature is developed in isolation, preventing incomplete code from
+                                affecting others</p>
+                        </div>
+                        <div class="card fragment">
+                            <h3 class="highlight-pink">⚡ Parallel Work</h3>
+                            <p class="small">Multiple team members can work on different features simultaneously</p>
+                        </div>
+                        <div class="card fragment">
+                            <h3 class="highlight-purple">🔄 Easy Rollback</h3>
+                            <p class="small">If a feature fails, simply delete the branch without affecting main</p>
+                        </div>
+                        <div class="card fragment">
+                            <h3 class="highlight-green">📝 Code Review</h3>
+                            <p class="small">Each branch becomes a pull request for focused review</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Branch Naming Conventions</h2>
+                    <pre><code class="language-bash"># Feature branches
+feature/user-authentication
+feature/shopping-cart
+feature/payment-gateway
+
+# Bug fix branches
+bugfix/login-redirect-error
+fix/null-pointer-exception
+
+# Hotfix branches (urgent production fixes)
+hotfix/security-vulnerability
+
+# Release branches
+release/v2.1.0
+
+# Experiment branches
+experiment/new-ui-design</code></pre>
+                </section>
+
+                <section>
+                    <h2>Creating Feature Branches</h2>
+                    <pre><code class="language-bash"># Always start from an updated main branch
+git checkout main
+git pull origin main
+
+# Create and switch to a new feature branch
+git checkout -b feature/user-authentication
+
+# Or use the newer switch command
+git switch -c feature/shopping-cart
+
+# Work on your feature...
+git add .
+git commit -m "Add login form component"
+
+# Push to remote
+git push -u origin feature/user-authentication</code></pre>
+                </section>
+
+                <section>
+                    <h2>Visualizing Multiple Branches</h2>
+                    <div class="branch-diagram">
+                        <span class="highlight-green">main</span> ●───●───●───●───●───●───●───●
+                        │ │ ↑
+                        │ │ <span class="highlight-blue">(merge)</span>
+                        │ │ │
+                        <span class="highlight-orange">feature/auth</span> └───●───●───●───●───┘
+                        │
+                        │
+                        <span class="highlight-pink">feature/cart</span> └───●───●───●───● <span class="small">(still in
+                            progress)</span>
+                    </div>
+                    <p class="small" style="margin-top: 30px;">💡 Use <code>git log --oneline --graph --all</code> to
+                        see this</p>
+                </section>
+
+                <section>
+                    <h2>Switching Between Branches</h2>
+                    <pre><code class="language-bash"># Check current branch
+git branch
+
+# List all branches (including remote)
+git branch -a
+
+# Switch to another branch
+git checkout feature/shopping-cart
+# or
+git switch feature/shopping-cart
+
+# Quick tip: switch to previous branch
+git checkout -
+# or
+git switch -</code></pre>
+                    <div class="warning fragment" style="margin-top: 30px;">
+                        ⚠️ <strong>Always commit or stash your changes</strong> before switching branches!
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Stashing Work in Progress</h2>
+                    <pre><code class="language-bash"># Save uncommitted changes temporarily
+git stash
+
+# Save with a descriptive message
+git stash push -m "WIP: halfway through login form"
+
+# List all stashes
+git stash list
+
+# Apply most recent stash (keeps it in stash list)
+git stash apply
+
+# Apply and remove from stash list
+git stash pop
+
+# Apply a specific stash
+git stash apply stash@{2}</code></pre>
+                </section>
+
+                <section>
+                    <h2>Keeping Feature Branches Updated</h2>
+                    <pre><code class="language-bash"># While on your feature branch, get latest from main
+git fetch origin
+
+# Option 1: Merge main into your feature branch
+git merge origin/main
+
+# Option 2: Rebase your branch on top of main (cleaner history)
+git rebase origin/main
+
+# Push your updated branch
+git push origin feature/user-authentication
+# If you rebased, you might need:
+git push --force-with-lease origin feature/user-authentication</code></pre>
+                </section>
+
+                <section>
+                    <h2>🧪 Quick Exercise</h2>
+                    <div class="card">
+                        <p>Try this in your terminal:</p>
+                        <pre><code class="language-bash"># Create a test repo
+mkdir git-practice && cd git-practice
+git init
+
+# Create initial commit
+echo "# My Project" > README.md
+git add . && git commit -m "Initial commit"
+
+# Create two feature branches
+git checkout -b feature/login
+echo "login code" > login.js
+git add . && git commit -m "Add login feature"
+
+git checkout main
+git checkout -b feature/signup
+echo "signup code" > signup.js
+git add . && git commit -m "Add signup feature"
+
+# Visualize
+git log --oneline --graph --all</code></pre>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ==================== SECTION 2: MERGE CONFLICTS ==================== -->
+            <section>
+                <section>
+                    <span class="time-badge">⏱️ ~12 min</span>
+                    <h1>⚔️ Merge Conflict Resolution</h1>
+                    <p class="subtitle">When branches collide</p>
+                </section>
+
+                <section>
+                    <h2>What Causes Merge Conflicts?</h2>
+                    <div class="card">
+                        <p>A merge conflict occurs when:</p>
+                        <ul class="emoji-list" style="margin-top: 20px;">
+                            <li>📝 Same lines modified in both branches</li>
+                            <li>🗑️ A file deleted in one branch but modified in another</li>
+                            <li>➕ Same file added with different content in both branches</li>
+                        </ul>
+                    </div>
+                    <p class="fragment" style="margin-top: 30px; color: #a1a1aa;">
+                        Git is smart! It can auto-merge when changes are in different parts of a file.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Anatomy of a Conflict</h2>
+                    <pre><code class="language-javascript">function greet(name) {
+<<<<<<< HEAD
+    return `Hello, ${name}! Welcome to our app.`;
+=======
+    return `Hi there, ${name}! Glad to see you.`;
+>>>>>>> feature/new-greeting
+}</code></pre>
+                    <div style="margin-top: 30px; text-align: left;">
+                        <p><code class="highlight-green">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> — Your current branch
+                            changes</p>
+                        <p><code>=======</code> — Separator</p>
+                        <p><code class="highlight-orange">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/new-greeting</code> —
+                            Incoming branch changes</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Step-by-Step Conflict Resolution</h2>
+                    <pre><code class="language-bash"># Step 1: Attempt the merge
+git checkout main
+git merge feature/new-greeting
+
+# Git will tell you:
+# CONFLICT (content): Merge conflict in greet.js
+# Automatic merge failed; fix conflicts and then commit.
+
+# Step 2: See which files have conflicts
+git status
+
+# Step 3: Open the file and resolve conflicts manually
+# (Remove conflict markers and keep desired code)
+
+# Step 4: Mark as resolved
+git add greet.js
+
+# Step 5: Complete the merge
+git commit -m "Merge feature/new-greeting, resolve greeting conflict"</code></pre>
+                </section>
+
+                <section>
+                    <h2>Resolution Options</h2>
+                    <div class="two-column">
+                        <div class="card">
+                            <h3>Keep Current (Ours)</h3>
+                            <pre><code class="language-javascript">function greet(name) {
+    return `Hello, ${name}! Welcome to our app.`;
+}</code></pre>
+                        </div>
+                        <div class="card">
+                            <h3>Keep Incoming (Theirs)</h3>
+                            <pre><code class="language-javascript">function greet(name) {
+    return `Hi there, ${name}! Glad to see you.`;
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="card fragment" style="margin-top: 30px;">
+                        <h3>Combine Both (Often the best choice!)</h3>
+                        <pre><code class="language-javascript">function greet(name, style = 'formal') {
+    if (style === 'formal') {
+        return `Hello, ${name}! Welcome to our app.`;
+    }
+    return `Hi there, ${name}! Glad to see you.`;
+}</code></pre>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Using Git's Built-in Strategies</h2>
+                    <pre><code class="language-bash"># Accept all changes from current branch
+git checkout --ours path/to/file.js
+git add path/to/file.js
+
+# Accept all changes from incoming branch  
+git checkout --theirs path/to/file.js
+git add path/to/file.js
+
+# For entire merge (use with caution!)
+git merge -X ours feature/branch   # Prefer our changes
+git merge -X theirs feature/branch # Prefer their changes</code></pre>
+                    <div class="warning fragment">
+                        ⚠️ <strong>Be careful!</strong> Using <code>--ours</code> or <code>--theirs</code> on entire
+                        files can discard important changes.
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Visual Merge Tools</h2>
+                    <pre><code class="language-bash"># Configure a merge tool
+git config --global merge.tool vscode
+git config --global mergetool.vscode.cmd 'code --wait $MERGED'
+
+# Launch the merge tool
+git mergetool
+
+# Popular merge tools:
+# - VS Code (built-in 3-way merge editor)
+# - IntelliJ/WebStorm
+# - Sublime Merge
+# - Beyond Compare
+# - Meld (free, cross-platform)</code></pre>
+                    <div class="tip fragment">
+                        💡 <strong>VS Code Tip:</strong> Click "Accept Current", "Accept Incoming", "Accept Both", or
+                        edit manually!
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Aborting a Merge</h2>
+                    <pre><code class="language-bash"># Oh no, this is too complicated!
+# Abort and go back to before the merge
+git merge --abort
+
+# This resets your working directory to the state
+# before you ran 'git merge'</code></pre>
+                    <p class="fragment" style="margin-top: 30px;">
+                        🆘 It's okay to abort! Take a breath, plan your approach, and try again.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Pro Tips for Conflict Prevention</h2>
+                    <ul class="emoji-list">
+                        <li class="fragment">🔄 <strong>Merge main frequently</strong> — Don't let branches diverge too
+                            much</li>
+                        <li class="fragment">📦 <strong>Small, focused commits</strong> — Easier to resolve conflicts
+                        </li>
+                        <li class="fragment">💬 <strong>Communicate with team</strong> — "I'm working on file X"</li>
+                        <li class="fragment">📐 <strong>Modular code design</strong> — Separate concerns into different
+                            files</li>
+                        <li class="fragment">🔒 <strong>Lock files when needed</strong> — For binary files or generated
+                            code</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- ==================== SECTION 3: REBASE CONFLICTS ==================== -->
+            <section>
+                <section>
+                    <span class="time-badge">⏱️ ~12 min</span>
+                    <h1>🔀 Rebase Conflict Resolution</h1>
+                    <p class="subtitle">Replaying commits for a cleaner history</p>
+                </section>
+
+                <section>
+                    <h2>Merge vs Rebase</h2>
+                    <div class="two-column">
+                        <div class="card">
+                            <h3 class="highlight-blue">Git Merge</h3>
+                            <div class="branch-diagram" style="font-size: 0.5em;">
+                                main ●───●───●───●───●
+                                │ │ ╲
+                                feature └───●───●───●<span class="highlight-blue">(merge commit)</span>
+                            </div>
+                            <p class="small">✓ Preserves complete history<br>✓ Non-destructive<br>✗ Creates "merge
+                                bubbles"</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="highlight-orange">Git Rebase</h3>
+                            <div class="branch-diagram" style="font-size: 0.5em;">
+                                main ●───●───●───●───●
+                                ╲
+                                feature ●───●───●
+                            </div>
+                            <p class="small">✓ Linear, clean history<br>✓ Easier to read<br>✗ Rewrites history</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>How Rebase Works</h2>
+                    <div class="branch-diagram">
+                        <span class="highlight-blue">Before rebase:</span>
+                        main ●───●───●───<span class="highlight-green">D</span>───<span class="highlight-green">E</span>
+                        │
+                        feature └───<span class="highlight-orange">A</span>───<span
+                            class="highlight-orange">B</span>───<span class="highlight-orange">C</span>
+
+                        <span class="highlight-blue">After: git checkout feature && git rebase main</span>
+                        main ●───●───●───<span class="highlight-green">D</span>───<span class="highlight-green">E</span>
+                        │
+                        feature └───<span class="highlight-orange">A'</span>───<span
+                            class="highlight-orange">B'</span>───<span class="highlight-orange">C'</span>
+
+                        <span class="small">(A', B', C' are new commits with same changes but new SHAs)</span>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Rebase Conflicts Are Different</h2>
+                    <div class="info">
+                        <p>During a rebase, Git replays <strong>each commit</strong> one by one.</p>
+                        <p style="margin-top: 15px;">This means you might have to resolve conflicts <strong>multiple
+                                times</strong> — once for each commit that conflicts!</p>
+                    </div>
+                    <pre class="fragment"><code class="language-bash"># Git will stop at each conflicting commit:
+Rebasing (2/5)
+CONFLICT (content): Merge conflict in app.js
+error: could not apply abc1234... Add user validation
+
+# You must resolve, then continue to the next commit</code></pre>
+                </section>
+
+                <section>
+                    <h2>Resolving Rebase Conflicts</h2>
+                    <pre><code class="language-bash"># Step 1: Start the rebase
+git checkout feature/user-auth
+git rebase main
+
+# Step 2: When conflict occurs, resolve it in your editor
+# (Same conflict markers as merge)
+
+# Step 3: Stage the resolved files
+git add resolved-file.js
+
+# Step 4: Continue the rebase to next commit
+git rebase --continue
+
+# Repeat steps 2-4 for each conflicting commit
+
+# Step 5: Force push (rewrites history!)
+git push --force-with-lease origin feature/user-auth</code></pre>
+                </section>
+
+                <section>
+                    <h2>Rebase Escape Hatches</h2>
+                    <pre><code class="language-bash"># Abort the entire rebase operation
+git rebase --abort
+# Returns to state before rebase started
+
+# Skip the current commit entirely
+git rebase --skip
+# ⚠️ Warning: This discards that commit's changes!
+
+# Edit the todo list during interactive rebase
+git rebase --edit-todo</code></pre>
+                </section>
+
+                <section>
+                    <h2>Interactive Rebase: Cleanup Before Merge</h2>
+                    <pre><code class="language-bash"># Squash last 4 commits into fewer commits
+git rebase -i HEAD~4
+
+# This opens an editor:
+pick abc1234 Add login form
+pick def5678 Fix typo in login form
+pick ghi9012 Add password validation  
+pick jkl3456 Fix validation bug
+
+# Change to:
+pick abc1234 Add login form
+fixup def5678 Fix typo in login form      # Combines with previous
+pick ghi9012 Add password validation
+fixup jkl3456 Fix validation bug          # Combines with previous
+
+# Result: 2 clean commits instead of 4!</code></pre>
+                </section>
+
+                <section>
+                    <h2>Interactive Rebase Commands</h2>
+                    <div style="text-align: left; font-size: 0.8em;">
+                        <p><code class="highlight-green">pick</code> — Use the commit as-is</p>
+                        <p><code class="highlight-orange">reword</code> — Use commit but edit the message</p>
+                        <p><code class="highlight-pink">edit</code> — Pause to amend the commit</p>
+                        <p><code class="highlight-purple">squash</code> — Combine with previous, keep both messages</p>
+                        <p><code class="highlight-blue">fixup</code> — Combine with previous, discard this message</p>
+                        <p><code class="highlight-red">drop</code> — Remove the commit entirely</p>
+                    </div>
+                    <div class="tip fragment" style="margin-top: 30px;">
+                        💡 Reorder lines to reorder commits!
+                    </div>
+                </section>
+
+                <section>
+                    <h2>The Golden Rule of Rebasing</h2>
+                    <div class="warning" style="font-size: 1.1em;">
+                        <h3 style="color: #ef4444;">🚨 Never rebase public/shared branches!</h3>
+                        <p style="margin-top: 20px;">If others have based work on your commits, rebasing will cause
+                            chaos.</p>
+                    </div>
+                    <div style="margin-top: 30px;" class="fragment">
+                        <p class="highlight-green">✅ Safe to rebase: Your local feature branch</p>
+                        <p class="highlight-red">❌ Never rebase: main, develop, or any shared branch</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Rerere: Reuse Recorded Resolution</h2>
+                    <pre><code class="language-bash"># Enable rerere (REuse REcorded REsolution)
+git config --global rerere.enabled true
+
+# Now Git remembers how you resolved conflicts!
+# If you encounter the same conflict again,
+# Git will automatically apply your previous resolution.
+
+# See recorded resolutions
+ls .git/rr-cache/
+
+# Forget a bad resolution
+git rerere forget path/to/file.js</code></pre>
+                    <div class="tip fragment">
+                        💡 Super useful when rebasing frequently or doing repeated merges!
+                    </div>
+                </section>
+            </section>
+
+            <!-- ==================== SECTION 4: CHERRY PICKING ==================== -->
+            <section>
+                <section>
+                    <span class="time-badge">⏱️ ~8 min</span>
+                    <h1>🍒 Cherry Picking</h1>
+                    <p class="subtitle">Selectively applying commits</p>
+                </section>
+
+                <section>
+                    <h2>What is Cherry Picking?</h2>
+                    <div class="card">
+                        <p>Cherry picking lets you apply <strong>specific commits</strong> from one branch to another,
+                            without merging the entire branch.</p>
+                    </div>
+                    <div class="branch-diagram fragment" style="margin-top: 30px;">
+                        feature ●───●───<span class="highlight-orange">A</span>───●───<span
+                            class="highlight-pink">B</span>───●
+                        ↓ ↓
+                        main ●───●───<span class="highlight-orange">A'</span>─────────<span
+                            class="highlight-pink">B'</span>───●
+
+                        <span class="small">Only commits A and B are applied to main</span>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>When to Cherry Pick</h2>
+                    <ul class="emoji-list">
+                        <li class="fragment">🐛 <strong>Hotfixes:</strong> Apply a bug fix to multiple release branches
+                        </li>
+                        <li class="fragment">📦 <strong>Backporting:</strong> Bring a feature to an older version</li>
+                        <li class="fragment">🔧 <strong>Selective integration:</strong> Only take what you need</li>
+                        <li class="fragment">🧪 <strong>Testing:</strong> Quickly test a single commit in isolation</li>
+                        <li class="fragment">😅 <strong>Oops:</strong> Committed to the wrong branch</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Basic Cherry Picking</h2>
+                    <pre><code class="language-bash"># Find the commit SHA you want
+git log --oneline feature/payments
+# a1b2c3d Add Stripe integration
+# e4f5g6h Fix payment validation
+# i7j8k9l Update payment UI
+
+# Switch to target branch
+git checkout main
+
+# Cherry pick a single commit
+git cherry-pick a1b2c3d
+
+# Cherry pick multiple commits
+git cherry-pick a1b2c3d e4f5g6h
+
+# Cherry pick a range of commits (exclusive start)
+git cherry-pick e4f5g6h^..a1b2c3d</code></pre>
+                </section>
+
+                <section>
+                    <h2>Cherry Pick Options</h2>
+                    <pre><code class="language-bash"># Don't create a commit, just apply changes
+git cherry-pick --no-commit a1b2c3d
+# Useful for combining multiple cherry-picks into one commit
+
+# Edit the commit message
+git cherry-pick --edit a1b2c3d
+
+# Add "cherry picked from" to commit message
+git cherry-pick -x a1b2c3d
+# Message: "Add Stripe integration (cherry picked from a1b2c3d)"
+
+# Preserve original author for picked commits
+git cherry-pick --signoff a1b2c3d</code></pre>
+                </section>
+
+                <section>
+                    <h2>Handling Cherry Pick Conflicts</h2>
+                    <pre><code class="language-bash"># When conflict occurs:
+# CONFLICT (content): Merge conflict in payments.js
+
+# Resolve the conflict in your editor, then:
+git add payments.js
+git cherry-pick --continue
+
+# Or abort the cherry-pick:
+git cherry-pick --abort
+
+# Or skip this commit and continue with others:
+git cherry-pick --skip</code></pre>
+                </section>
+
+                <section>
+                    <h2>Real-World Example: Hotfix</h2>
+                    <pre><code class="language-bash"># Bug found in production! (v2.0)
+# Fix was already made on 'develop' branch
+
+# 1. Find the fix commit
+git log --oneline develop --grep="fix login"
+# c4d5e6f Fix login session timeout bug
+
+# 2. Apply to release branch
+git checkout release/v2.0
+git cherry-pick c4d5e6f
+
+# 3. Also apply to release/v1.9 for older users
+git checkout release/v1.9
+git cherry-pick c4d5e6f
+
+# 4. Push all branches
+git push origin release/v2.0 release/v1.9</code></pre>
+                </section>
+
+                <section>
+                    <h2>Cherry Pick Gotchas</h2>
+                    <div class="warning">
+                        <h3>⚠️ Watch Out For:</h3>
+                        <ul class="emoji-list" style="margin-top: 15px;">
+                            <li>🔗 <strong>Dependencies:</strong> The commit might depend on earlier commits</li>
+                            <li>🆔 <strong>Different SHAs:</strong> Cherry-picked commits get new hashes</li>
+                            <li>🔀 <strong>Future merges:</strong> May cause conflicts when branches merge later</li>
+                            <li>📝 <strong>Lost context:</strong> Hard to track where commits came from</li>
+                        </ul>
+                    </div>
+                    <div class="tip fragment" style="margin-top: 30px;">
+                        💡 Use <code>-x</code> flag to track cherry-pick origin!
+                    </div>
+                </section>
+            </section>
+
+            <!-- ==================== SECTION 5: GITHUB ETIQUETTE ==================== -->
+            <section>
+                <section>
+                    <span class="time-badge">⏱️ ~10 min</span>
+                    <h1>🤝 GitHub Etiquette</h1>
+                    <p class="subtitle">Being a great collaborator</p>
+                </section>
+
+                <section>
+                    <h2>Writing Great Commit Messages</h2>
+                    <pre><code class="language-text"># Bad ❌
+"fixed stuff"
+"WIP"
+"asdfasdf"
+"changes"
+
+# Good ✅
+"Fix null pointer exception in user login flow"
+"Add email validation to registration form"
+"Refactor payment service for better testability"
+"Update README with installation instructions"</code></pre>
+                </section>
+
+                <section>
+                    <h2>Conventional Commits</h2>
+                    <pre><code class="language-text">type(scope): description
+
+feat(auth): add OAuth2 login with Google
+fix(cart): resolve quantity update race condition
+docs(api): add endpoint documentation for /users
+style(ui): format code with Prettier
+refactor(db): extract database connection logic
+test(auth): add unit tests for password validation
+chore(deps): update lodash to v4.17.21</code></pre>
+                    <p class="small" style="margin-top: 20px;">
+                        <a href="https://conventionalcommits.org" style="color: #3b82f6;">conventionalcommits.org</a>
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Pull Request Best Practices</h2>
+                    <ul class="emoji-list">
+                        <li class="fragment">📝 <strong>Descriptive title:</strong> Summarize what the PR does</li>
+                        <li class="fragment">📋 <strong>Detailed description:</strong> Why, what, and how</li>
+                        <li class="fragment">🔗 <strong>Link issues:</strong> "Fixes #123" or "Closes #456"</li>
+                        <li class="fragment">📸 <strong>Screenshots/videos:</strong> For UI changes</li>
+                        <li class="fragment">✅ <strong>Self-review first:</strong> Check your own diff before requesting
+                            review</li>
+                        <li class="fragment">🧪 <strong>Include tests:</strong> Or explain why not</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>PR Template Example</h2>
+                    <pre><code class="language-markdown">## Description
+Brief description of changes and motivation.
+
+## Type of Change
+- [ ] Bug fix (non-breaking change fixing an issue)
+- [ ] New feature (non-breaking change adding functionality)
+- [ ] Breaking change (fix or feature causing existing functionality to change)
+
+## How Has This Been Tested?
+Describe the tests you ran to verify your changes.
+
+## Screenshots (if applicable)
+
+## Checklist
+- [ ] My code follows the project's style guidelines
+- [ ] I have performed a self-review
+- [ ] I have added tests that prove my fix/feature works
+- [ ] New and existing unit tests pass locally</code></pre>
+                </section>
+
+                <section>
+                    <h2>Code Review Etiquette</h2>
+                    <div class="two-column">
+                        <div class="card">
+                            <h3 class="highlight-green">As a Reviewer</h3>
+                            <ul class="emoji-list small">
+                                <li>🔍 Focus on the code, not the person</li>
+                                <li>💬 Explain <em>why</em>, not just what</li>
+                                <li>❓ Ask questions instead of demands</li>
+                                <li>👍 Acknowledge good work too!</li>
+                                <li>⏰ Review promptly (within 24h)</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3 class="highlight-orange">As an Author</h3>
+                            <ul class="emoji-list small">
+                                <li>🙏 Be grateful for feedback</li>
+                                <li>📝 Respond to all comments</li>
+                                <li>🤔 Don't take criticism personally</li>
+                                <li>✨ Keep PR size reasonable</li>
+                                <li>📢 Communicate blockers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Review Comment Examples</h2>
+                    <pre><code class="language-text"># Bad ❌
+"This is wrong."
+"Why did you do this?"
+"This code is terrible."
+
+# Good ✅
+"Consider using a Map here for O(1) lookup instead of
+ iterating through the array each time."
+
+"Nit: We typically use camelCase for variable names
+ in this codebase."
+
+"Question: What happens if `user` is null here?
+ Should we add a guard clause?"
+
+"Love this refactor! Much cleaner than before. 👏"</code></pre>
+                </section>
+
+                <section>
+                    <h2>Issue Reporting</h2>
+                    <div class="card">
+                        <h3>A Good Bug Report Includes:</h3>
+                        <ul class="emoji-list small" style="margin-top: 15px;">
+                            <li>📋 <strong>Title:</strong> Clear, specific summary</li>
+                            <li>📝 <strong>Description:</strong> What happened vs what you expected</li>
+                            <li>🔄 <strong>Steps to Reproduce:</strong> Numbered, detailed steps</li>
+                            <li>🖥️ <strong>Environment:</strong> OS, browser, version, etc.</li>
+                            <li>📸 <strong>Evidence:</strong> Screenshots, logs, error messages</li>
+                            <li>🎯 <strong>Severity:</strong> Is it blocking? Workaround available?</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>GitHub Communication Tips</h2>
+                    <ul class="emoji-list">
+                        <li class="fragment">📢 <strong>Use @mentions wisely:</strong> Don't spam everyone</li>
+                        <li class="fragment">🏷️ <strong>Label issues:</strong> bug, enhancement, help-wanted, etc.</li>
+                        <li class="fragment">📌 <strong>Use GitHub Projects:</strong> Track work visually</li>
+                        <li class="fragment">💬 <strong>Discussions tab:</strong> For questions and ideas</li>
+                        <li class="fragment">🔒 <strong>Draft PRs:</strong> For work-in-progress</li>
+                        <li class="fragment">✍️ <strong>Sign your commits:</strong> Verify authenticity</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- ==================== SECTION 6: BEST PRACTICES ==================== -->
+            <section>
+                <section>
+                    <span class="time-badge">⏱️ ~8 min</span>
+                    <h1>⭐ Git Best Practices</h1>
+                    <p class="subtitle">Level up your Git game</p>
+                </section>
+
+                <section>
+                    <h2>Commit Early, Commit Often</h2>
+                    <div class="card">
+                        <p>Each commit should be a <strong>single logical change</strong>.</p>
+                        <ul class="emoji-list small" style="margin-top: 20px;">
+                            <li>✅ "Add user registration form validation"</li>
+                            <li>✅ "Fix database connection timeout handling"</li>
+                            <li>❌ "Add validation, fix DB timeout, update README, refactor tests"</li>
+                        </ul>
+                    </div>
+                    <div class="tip fragment" style="margin-top: 30px;">
+                        💡 If your commit message needs "and", it should probably be two commits!
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Use .gitignore Wisely</h2>
+                    <pre><code class="language-gitignore"># Dependencies
+node_modules/
+vendor/
+.venv/
+
+# Build outputs
+dist/
+build/
+*.o
+*.exe
+
+# Environment and secrets
+.env
+.env.local
+*.pem
+secrets/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/</code></pre>
+                    <p class="small">Check out <a href="https://gitignore.io" style="color: #3b82f6;">gitignore.io</a>
+                        for templates!</p>
+                </section>
+
+                <section>
+                    <h2>Protect Your Main Branch</h2>
+                    <div class="card">
+                        <h3>Branch Protection Rules</h3>
+                        <ul class="emoji-list small" style="margin-top: 15px;">
+                            <li>🔒 Require pull request reviews before merging</li>
+                            <li>✅ Require status checks to pass (CI/CD)</li>
+                            <li>📝 Require signed commits</li>
+                            <li>🚫 Disallow force pushes</li>
+                            <li>👥 Require code owner reviews</li>
+                        </ul>
+                    </div>
+                    <p class="small fragment" style="margin-top: 20px;">
+                        Settings → Branches → Add branch protection rule
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Useful Git Aliases</h2>
+                    <pre><code class="language-bash"># Add to ~/.gitconfig
+[alias]
+    co = checkout
+    br = branch
+    ci = commit
+    st = status
+    
+    # Pretty log
+    lg = log --oneline --graph --decorate --all
+    
+    # Last commit
+    last = log -1 HEAD --stat
+    
+    # Undo last commit (keep changes)
+    undo = reset HEAD~1 --mixed
+    
+    # List all aliases
+    aliases = config --get-regexp alias
+    
+    # Show what I did today
+    today = log --since=midnight --author='Your Name' --oneline</code></pre>
+                </section>
+
+                <section>
+                    <h2>Git Hooks for Automation</h2>
+                    <pre><code class="language-bash"># .git/hooks/pre-commit
+#!/bin/sh
+echo "Running linter..."
+npm run lint
+if [ $? -ne 0 ]; then
+    echo "❌ Linting failed. Please fix errors before committing."
+    exit 1
+fi
+
+echo "Running tests..."
+npm test
+if [ $? -ne 0 ]; then
+    echo "❌ Tests failed. Please fix before committing."
+    exit 1
+fi
+
+echo "✅ All checks passed!"</code></pre>
+                    <div class="tip fragment">
+                        💡 Use <a href="https://github.com/typicode/husky" style="color: #3b82f6;">Husky</a> to manage
+                        hooks across your team!
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Disaster Recovery Commands</h2>
+                    <pre><code class="language-bash"># I committed to the wrong branch!
+git cherry-pick <commit-sha> # on correct branch
+git checkout wrong-branch
+git reset HEAD~1 --hard
+
+# I need to undo a pushed commit!
+git revert <commit-sha>  # Creates a new "undo" commit
+
+# I accidentally deleted a branch!
+git reflog  # Find the SHA
+git checkout -b recovered-branch <sha>
+
+# I messed everything up!
+git reflog  # Find a good state
+git reset --hard <sha>
+
+# The nuclear option (uncommitted changes only)
+git checkout -- .
+git clean -fd</code></pre>
+                </section>
+
+                <section>
+                    <h2>Git Reflog: Your Safety Net</h2>
+                    <pre><code class="language-bash"># Shows a log of where HEAD has been
+git reflog
+
+# Output:
+a1b2c3d HEAD@{0}: commit: Add payment feature
+e4f5g6h HEAD@{1}: checkout: moving from main to feature/pay
+i7j8k9l HEAD@{2}: pull: Fast-forward
+m0n1o2p HEAD@{3}: commit: Fix login bug
+...
+
+# Recover to any previous state
+git reset --hard HEAD@{3}</code></pre>
+                    <div class="info fragment">
+                        🛡️ Reflog keeps entries for ~90 days. Your commits are rarely truly lost!
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Quick Reference Card</h2>
+                    <div class="two-column" style="font-size: 0.7em;">
+                        <div class="card">
+                            <h3 style="font-size: 0.9em;">Daily Workflow</h3>
+                            <pre><code class="language-bash small">git pull origin main
+git checkout -b feature/xyz
+# ... work ...
+git add .
+git commit -m "message"
+git push -u origin feature/xyz
+# Create PR on GitHub</code></pre>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size: 0.9em;">Sync & Update</h3>
+                            <pre><code class="language-bash small"># Update feature branch
+git fetch origin
+git rebase origin/main
+git push --force-with-lease
+
+# After PR is merged
+git checkout main
+git pull origin main
+git branch -d feature/xyz</code></pre>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ==================== SUMMARY ==================== -->
+            <section>
+                <h2>📝 Today We Learned</h2>
+                <div style="text-align: left; max-width: 800px; margin: 0 auto;">
+                    <p class="fragment">✅ <strong>Feature Branches:</strong> Isolate work, name consistently, keep
+                        updated</p>
+                    <p class="fragment">✅ <strong>Merge Conflicts:</strong> Understand markers, resolve carefully, use
+                        tools</p>
+                    <p class="fragment">✅ <strong>Rebase:</strong> Clean history, interactive cleanup, never on shared
+                        branches</p>
+                    <p class="fragment">✅ <strong>Cherry Pick:</strong> Selective commit application for hotfixes</p>
+                    <p class="fragment">✅ <strong>GitHub Etiquette:</strong> Good commits, PRs, and reviews</p>
+                    <p class="fragment">✅ <strong>Best Practices:</strong> Aliases, hooks, and recovery commands</p>
+                </div>
+            </section>
+
+            <!-- ==================== RESOURCES ==================== -->
+            <section>
+                <h2>📚 Resources</h2>
+                <ul class="emoji-list" style="font-size: 0.8em;">
+                    <li>📖 <a href="https://git-scm.com/book" style="color: #3b82f6;">Pro Git Book</a> (free online)
+                    </li>
+                    <li>🎮 <a href="https://learngitbranching.js.org" style="color: #3b82f6;">Learn Git Branching</a>
+                        (interactive tutorial)</li>
+                    <li>📋 <a href="https://education.github.com/git-cheat-sheet-education.pdf"
+                            style="color: #3b82f6;">GitHub Git Cheat Sheet</a></li>
+                    <li>🎥 <a href="https://www.youtube.com/watch?v=RGOj5yH7evk" style="color: #3b82f6;">Git & GitHub
+                            Crash Course</a></li>
+                    <li>🛠️ <a href="https://ohshitgit.com" style="color: #3b82f6;">Oh Shit, Git!?!</a> (when things go
+                        wrong)</li>
+                    <li>📝 <a href="https://conventionalcommits.org" style="color: #3b82f6;">Conventional Commits</a>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- ==================== Q&A ==================== -->
+            <section>
+                <h1>❓ Questions?</h1>
+                <p class="subtitle">Let's discuss!</p>
+                <div style="margin-top: 60px;">
+                    <p style="font-size: 0.6em; color: #71717a;">
+                        Slides available at: <code>[your-repo-url]</code>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ==================== THANK YOU ==================== -->
+            <section>
+                <h1>🙏 Thank You!</h1>
+                <p style="margin-top: 40px;">Happy Git-ing! 🚀</p>
+                <p class="subtitle" style="margin-top: 60px;">
+                    Now go forth and commit responsibly.
+                </p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            showSlideNumber: 'all',
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            plugins: [RevealHighlight, RevealNotes, RevealMarkdown],
+
+            // Timing for ~60 minute presentation
+            // About 2 minutes per slide on average
+            totalTime: 3600,
+
+            // Keyboard shortcuts
+            keyboard: {
+                27: function () { }, // Disable ESC
+                13: 'next' // Enter = next slide
+            }
+        });
+    </script>
+</body>
+
+</html>
