@@ -200,7 +200,7 @@
 
             <!-- ==================== TITLE SLIDE ==================== -->
             <section>
-                <h1>🚀 Advanced Git Workshop</h1>
+                <h1> Advanced Git Workshop</h1>
                 <p class="subtitle">Mastering Branches, Conflicts, and Collaboration</p>
                 <p style="margin-top: 60px; font-size: 0.6em; color: #71717a;">
                     University Computer Science Club<br>
@@ -210,7 +210,7 @@
 
             <!-- ==================== AGENDA ==================== -->
             <section>
-                <h2>📋 Today's Agenda</h2>
+                <h2> Today's Agenda</h2>
                 <div style="text-align: left; max-width: 700px; margin: 0 auto;">
                     <div class="agenda-item">
                         <span class="agenda-time">10 min</span>
@@ -241,7 +241,7 @@
 
             <!-- ==================== PREREQUISITES ==================== -->
             <section>
-                <h2>✅ Prerequisites</h2>
+                <h2> Prerequisites</h2>
                 <p style="font-size: 0.8em; color: #a1a1aa;">Before we dive in, you should know:</p>
                 <ul style="margin-top: 30px;">
                     <li class="fragment">Basic Git commands (init, add, commit, push, pull)</li>
@@ -254,8 +254,8 @@
             <!-- ==================== SECTION 1: FEATURE BRANCHES ==================== -->
             <section>
                 <section>
-                    <span class="time-badge">⏱️ ~10 min</span>
-                    <h1>🌿 Multiple Feature Branches</h1>
+                    <span class="time-badge"> ~10 min</span>
+                    <h1> Multiple Feature Branches</h1>
                     <p class="subtitle">Working on several features simultaneously</p>
                 </section>
 
@@ -263,20 +263,20 @@
                     <h2>Why Multiple Branches?</h2>
                     <div class="two-column">
                         <div class="card fragment">
-                            <h3 class="highlight-orange">🎯 Isolation</h3>
+                            <h3 class="highlight-orange"> Isolation</h3>
                             <p class="small">Each feature is developed in isolation, preventing incomplete code from
                                 affecting others</p>
                         </div>
                         <div class="card fragment">
-                            <h3 class="highlight-pink">⚡ Parallel Work</h3>
+                            <h3 class="highlight-pink"> Parallel Work</h3>
                             <p class="small">Multiple team members can work on different features simultaneously</p>
                         </div>
                         <div class="card fragment">
-                            <h3 class="highlight-purple">🔄 Easy Rollback</h3>
+                            <h3 class="highlight-purple"> Easy Rollback</h3>
                             <p class="small">If a feature fails, simply delete the branch without affecting main</p>
                         </div>
                         <div class="card fragment">
-                            <h3 class="highlight-green">📝 Code Review</h3>
+                            <h3 class="highlight-green"> Code Review</h3>
                             <p class="small">Each branch becomes a pull request for focused review</p>
                         </div>
                     </div>
@@ -336,7 +336,7 @@ git push -u origin feature/user-authentication</code></pre>
                         <span class="highlight-pink">feature/cart</span> └───●───●───●───● <span class="small">(still in
                             progress)</span>
                     </div>
-                    <p class="small" style="margin-top: 30px;">💡 Use <code>git log --oneline --graph --all</code> to
+                    <p class="small" style="margin-top: 30px;"> Use <code>git log --oneline --graph --all</code> to
                         see this</p>
                 </section>
 
@@ -358,7 +358,7 @@ git checkout -
 # or
 git switch -</code></pre>
                     <div class="warning fragment" style="margin-top: 30px;">
-                        ⚠️ <strong>Always commit or stash your changes</strong> before switching branches!
+                         <strong>Always commit or stash your changes</strong> before switching branches!
                     </div>
                 </section>
 
@@ -401,7 +401,7 @@ git push --force-with-lease origin feature/user-authentication</code></pre>
                 </section>
 
                 <section>
-                    <h2>🧪 Quick Exercise</h2>
+                    <h2> Quick Exercise</h2>
                     <div class="card">
                         <p>Try this in your terminal:</p>
                         <pre><code class="language-bash"># Create a test repo
@@ -431,8 +431,8 @@ git log --oneline --graph --all</code></pre>
             <!-- ==================== SECTION 2: MERGE CONFLICTS ==================== -->
             <section>
                 <section>
-                    <span class="time-badge">⏱️ ~12 min</span>
-                    <h1>⚔️ Merge Conflict Resolution</h1>
+                    <span class="time-badge"> ~12 min</span>
+                    <h1> Merge Conflict Resolution</h1>
                     <p class="subtitle">When branches collide</p>
                 </section>
 
@@ -441,9 +441,9 @@ git log --oneline --graph --all</code></pre>
                     <div class="card">
                         <p>A merge conflict occurs when:</p>
                         <ul class="emoji-list" style="margin-top: 20px;">
-                            <li>📝 Same lines modified in both branches</li>
-                            <li>🗑️ A file deleted in one branch but modified in another</li>
-                            <li>➕ Same file added with different content in both branches</li>
+                            <li> Same lines modified in both branches</li>
+                            <li> A file deleted in one branch but modified in another</li>
+                            <li> Same file added with different content in both branches</li>
                         </ul>
                     </div>
                     <p class="fragment" style="margin-top: 30px; color: #a1a1aa;">
@@ -533,7 +533,7 @@ git add path/to/file.js
 git merge -X ours feature/branch   # Prefer our changes
 git merge -X theirs feature/branch # Prefer their changes</code></pre>
                     <div class="warning fragment">
-                        ⚠️ <strong>Be careful!</strong> Using <code>--ours</code> or <code>--theirs</code> on entire
+                         <strong>Be careful!</strong> Using <code>--ours</code> or <code>--theirs</code> on entire
                         files can discard important changes.
                     </div>
                 </section>
@@ -554,7 +554,7 @@ git mergetool
 # - Beyond Compare
 # - Meld (free, cross-platform)</code></pre>
                     <div class="tip fragment">
-                        💡 <strong>VS Code Tip:</strong> Click "Accept Current", "Accept Incoming", "Accept Both", or
+                         <strong>VS Code Tip:</strong> Click "Accept Current", "Accept Incoming", "Accept Both", or
                         edit manually!
                     </div>
                 </section>
@@ -568,21 +568,21 @@ git merge --abort
 # This resets your working directory to the state
 # before you ran 'git merge'</code></pre>
                     <p class="fragment" style="margin-top: 30px;">
-                        🆘 It's okay to abort! Take a breath, plan your approach, and try again.
+                         It's okay to abort! Take a breath, plan your approach, and try again.
                     </p>
                 </section>
 
                 <section>
                     <h2>Pro Tips for Conflict Prevention</h2>
                     <ul class="emoji-list">
-                        <li class="fragment">🔄 <strong>Merge main frequently</strong> — Don't let branches diverge too
+                        <li class="fragment"> <strong>Merge main frequently</strong> — Don't let branches diverge too
                             much</li>
-                        <li class="fragment">📦 <strong>Small, focused commits</strong> — Easier to resolve conflicts
+                        <li class="fragment"> <strong>Small, focused commits</strong> — Easier to resolve conflicts
                         </li>
-                        <li class="fragment">💬 <strong>Communicate with team</strong> — "I'm working on file X"</li>
-                        <li class="fragment">📐 <strong>Modular code design</strong> — Separate concerns into different
+                        <li class="fragment"> <strong>Communicate with team</strong> — "I'm working on file X"</li>
+                        <li class="fragment"> <strong>Modular code design</strong> — Separate concerns into different
                             files</li>
-                        <li class="fragment">🔒 <strong>Lock files when needed</strong> — For binary files or generated
+                        <li class="fragment"> <strong>Lock files when needed</strong> — For binary files or generated
                             code</li>
                     </ul>
                 </section>
@@ -591,8 +591,8 @@ git merge --abort
             <!-- ==================== SECTION 3: REBASE CONFLICTS ==================== -->
             <section>
                 <section>
-                    <span class="time-badge">⏱️ ~12 min</span>
-                    <h1>🔀 Rebase Conflict Resolution</h1>
+                    <span class="time-badge"> ~12 min</span>
+                    <h1> Rebase Conflict Resolution</h1>
                     <p class="subtitle">Replaying commits for a cleaner history</p>
                 </section>
 
@@ -606,7 +606,7 @@ git merge --abort
                                 │ │ ╲
                                 feature └───●───●───●<span class="highlight-blue">(merge commit)</span>
                             </div>
-                            <p class="small">✓ Preserves complete history<br>✓ Non-destructive<br>✗ Creates "merge
+                            <p class="small"> Preserves complete history<br> Non-destructive<br> Creates "merge
                                 bubbles"</p>
                         </div>
                         <div class="card">
@@ -616,7 +616,7 @@ git merge --abort
                                 ╲
                                 feature ●───●───●
                             </div>
-                            <p class="small">✓ Linear, clean history<br>✓ Easier to read<br>✗ Rewrites history</p>
+                            <p class="small"> Linear, clean history<br> Easier to read<br> Rewrites history</p>
                         </div>
                     </div>
                 </section>
@@ -684,7 +684,7 @@ git rebase --abort
 
 # Skip the current commit entirely
 git rebase --skip
-# ⚠️ Warning: This discards that commit's changes!
+#  Warning: This discards that commit's changes!
 
 # Edit the todo list during interactive rebase
 git rebase --edit-todo</code></pre>
@@ -721,20 +721,20 @@ fixup jkl3456 Fix validation bug          # Combines with previous
                         <p><code class="highlight-red">drop</code> — Remove the commit entirely</p>
                     </div>
                     <div class="tip fragment" style="margin-top: 30px;">
-                        💡 Reorder lines to reorder commits!
+                         Reorder lines to reorder commits!
                     </div>
                 </section>
 
                 <section>
                     <h2>The Golden Rule of Rebasing</h2>
                     <div class="warning" style="font-size: 1.1em;">
-                        <h3 style="color: #ef4444;">🚨 Never rebase public/shared branches!</h3>
+                        <h3 style="color: #ef4444;"> Never rebase public/shared branches!</h3>
                         <p style="margin-top: 20px;">If others have based work on your commits, rebasing will cause
                             chaos.</p>
                     </div>
                     <div style="margin-top: 30px;" class="fragment">
-                        <p class="highlight-green">✅ Safe to rebase: Your local feature branch</p>
-                        <p class="highlight-red">❌ Never rebase: main, develop, or any shared branch</p>
+                        <p class="highlight-green"> Safe to rebase: Your local feature branch</p>
+                        <p class="highlight-red"> Never rebase: main, develop, or any shared branch</p>
                     </div>
                 </section>
 
@@ -753,7 +753,7 @@ ls .git/rr-cache/
 # Forget a bad resolution
 git rerere forget path/to/file.js</code></pre>
                     <div class="tip fragment">
-                        💡 Super useful when rebasing frequently or doing repeated merges!
+                         Super useful when rebasing frequently or doing repeated merges!
                     </div>
                 </section>
             </section>
@@ -761,8 +761,8 @@ git rerere forget path/to/file.js</code></pre>
             <!-- ==================== SECTION 4: CHERRY PICKING ==================== -->
             <section>
                 <section>
-                    <span class="time-badge">⏱️ ~8 min</span>
-                    <h1>🍒 Cherry Picking</h1>
+                    <span class="time-badge"> ~8 min</span>
+                    <h1> Cherry Picking</h1>
                     <p class="subtitle">Selectively applying commits</p>
                 </section>
 
@@ -786,12 +786,12 @@ git rerere forget path/to/file.js</code></pre>
                 <section>
                     <h2>When to Cherry Pick</h2>
                     <ul class="emoji-list">
-                        <li class="fragment">🐛 <strong>Hotfixes:</strong> Apply a bug fix to multiple release branches
+                        <li class="fragment"> <strong>Hotfixes:</strong> Apply a bug fix to multiple release branches
                         </li>
-                        <li class="fragment">📦 <strong>Backporting:</strong> Bring a feature to an older version</li>
-                        <li class="fragment">🔧 <strong>Selective integration:</strong> Only take what you need</li>
-                        <li class="fragment">🧪 <strong>Testing:</strong> Quickly test a single commit in isolation</li>
-                        <li class="fragment">😅 <strong>Oops:</strong> Committed to the wrong branch</li>
+                        <li class="fragment"> <strong>Backporting:</strong> Bring a feature to an older version</li>
+                        <li class="fragment"> <strong>Selective integration:</strong> Only take what you need</li>
+                        <li class="fragment"> <strong>Testing:</strong> Quickly test a single commit in isolation</li>
+                        <li class="fragment"> <strong>Oops:</strong> Committed to the wrong branch</li>
                     </ul>
                 </section>
 
@@ -873,16 +873,16 @@ git push origin release/v2.0 release/v1.9</code></pre>
                 <section>
                     <h2>Cherry Pick Gotchas</h2>
                     <div class="warning">
-                        <h3>⚠️ Watch Out For:</h3>
+                        <h3> Watch Out For:</h3>
                         <ul class="emoji-list" style="margin-top: 15px;">
-                            <li>🔗 <strong>Dependencies:</strong> The commit might depend on earlier commits</li>
-                            <li>🆔 <strong>Different SHAs:</strong> Cherry-picked commits get new hashes</li>
-                            <li>🔀 <strong>Future merges:</strong> May cause conflicts when branches merge later</li>
-                            <li>📝 <strong>Lost context:</strong> Hard to track where commits came from</li>
+                            <li> <strong>Dependencies:</strong> The commit might depend on earlier commits</li>
+                            <li> <strong>Different SHAs:</strong> Cherry-picked commits get new hashes</li>
+                            <li> <strong>Future merges:</strong> May cause conflicts when branches merge later</li>
+                            <li> <strong>Lost context:</strong> Hard to track where commits came from</li>
                         </ul>
                     </div>
                     <div class="tip fragment" style="margin-top: 30px;">
-                        💡 Use <code>-x</code> flag to track cherry-pick origin!
+                         Use <code>-x</code> flag to track cherry-pick origin!
                     </div>
                 </section>
             </section>
@@ -890,20 +890,20 @@ git push origin release/v2.0 release/v1.9</code></pre>
             <!-- ==================== SECTION 5: GITHUB ETIQUETTE ==================== -->
             <section>
                 <section>
-                    <span class="time-badge">⏱️ ~10 min</span>
-                    <h1>🤝 GitHub Etiquette</h1>
+                    <span class="time-badge"> ~10 min</span>
+                    <h1> GitHub Etiquette</h1>
                     <p class="subtitle">Being a great collaborator</p>
                 </section>
 
                 <section>
                     <h2>Writing Great Commit Messages</h2>
-                    <pre><code class="language-text"># Bad ❌
+                    <pre><code class="language-text"># Bad 
 "fixed stuff"
 "WIP"
 "asdfasdf"
 "changes"
 
-# Good ✅
+# Good 
 "Fix null pointer exception in user login flow"
 "Add email validation to registration form"
 "Refactor payment service for better testability"
@@ -929,13 +929,13 @@ chore(deps): update lodash to v4.17.21</code></pre>
                 <section>
                     <h2>Pull Request Best Practices</h2>
                     <ul class="emoji-list">
-                        <li class="fragment">📝 <strong>Descriptive title:</strong> Summarize what the PR does</li>
-                        <li class="fragment">📋 <strong>Detailed description:</strong> Why, what, and how</li>
-                        <li class="fragment">🔗 <strong>Link issues:</strong> "Fixes #123" or "Closes #456"</li>
-                        <li class="fragment">📸 <strong>Screenshots/videos:</strong> For UI changes</li>
-                        <li class="fragment">✅ <strong>Self-review first:</strong> Check your own diff before requesting
+                        <li class="fragment"> <strong>Descriptive title:</strong> Summarize what the PR does</li>
+                        <li class="fragment"> <strong>Detailed description:</strong> Why, what, and how</li>
+                        <li class="fragment"> <strong>Link issues:</strong> "Fixes #123" or "Closes #456"</li>
+                        <li class="fragment"> <strong>Screenshots/videos:</strong> For UI changes</li>
+                        <li class="fragment"> <strong>Self-review first:</strong> Check your own diff before requesting
                             review</li>
-                        <li class="fragment">🧪 <strong>Include tests:</strong> Or explain why not</li>
+                        <li class="fragment"> <strong>Include tests:</strong> Or explain why not</li>
                     </ul>
                 </section>
 
@@ -967,21 +967,21 @@ Describe the tests you ran to verify your changes.
                         <div class="card">
                             <h3 class="highlight-green">As a Reviewer</h3>
                             <ul class="emoji-list small">
-                                <li>🔍 Focus on the code, not the person</li>
-                                <li>💬 Explain <em>why</em>, not just what</li>
-                                <li>❓ Ask questions instead of demands</li>
-                                <li>👍 Acknowledge good work too!</li>
-                                <li>⏰ Review promptly (within 24h)</li>
+                                <li> Focus on the code, not the person</li>
+                                <li> Explain <em>why</em>, not just what</li>
+                                <li> Ask questions instead of demands</li>
+                                <li> Acknowledge good work too!</li>
+                                <li> Review promptly (within 24h)</li>
                             </ul>
                         </div>
                         <div class="card">
                             <h3 class="highlight-orange">As an Author</h3>
                             <ul class="emoji-list small">
-                                <li>🙏 Be grateful for feedback</li>
-                                <li>📝 Respond to all comments</li>
-                                <li>🤔 Don't take criticism personally</li>
-                                <li>✨ Keep PR size reasonable</li>
-                                <li>📢 Communicate blockers</li>
+                                <li> Be grateful for feedback</li>
+                                <li> Respond to all comments</li>
+                                <li> Don't take criticism personally</li>
+                                <li> Keep PR size reasonable</li>
+                                <li> Communicate blockers</li>
                             </ul>
                         </div>
                     </div>
@@ -989,12 +989,12 @@ Describe the tests you ran to verify your changes.
 
                 <section>
                     <h2>Review Comment Examples</h2>
-                    <pre><code class="language-text"># Bad ❌
+                    <pre><code class="language-text"># Bad 
 "This is wrong."
 "Why did you do this?"
 "This code is terrible."
 
-# Good ✅
+# Good 
 "Consider using a Map here for O(1) lookup instead of
  iterating through the array each time."
 
@@ -1004,7 +1004,7 @@ Describe the tests you ran to verify your changes.
 "Question: What happens if `user` is null here?
  Should we add a guard clause?"
 
-"Love this refactor! Much cleaner than before. 👏"</code></pre>
+"Love this refactor! Much cleaner than before. "</code></pre>
                 </section>
 
                 <section>
@@ -1012,12 +1012,12 @@ Describe the tests you ran to verify your changes.
                     <div class="card">
                         <h3>A Good Bug Report Includes:</h3>
                         <ul class="emoji-list small" style="margin-top: 15px;">
-                            <li>📋 <strong>Title:</strong> Clear, specific summary</li>
-                            <li>📝 <strong>Description:</strong> What happened vs what you expected</li>
-                            <li>🔄 <strong>Steps to Reproduce:</strong> Numbered, detailed steps</li>
-                            <li>🖥️ <strong>Environment:</strong> OS, browser, version, etc.</li>
-                            <li>📸 <strong>Evidence:</strong> Screenshots, logs, error messages</li>
-                            <li>🎯 <strong>Severity:</strong> Is it blocking? Workaround available?</li>
+                            <li> <strong>Title:</strong> Clear, specific summary</li>
+                            <li> <strong>Description:</strong> What happened vs what you expected</li>
+                            <li> <strong>Steps to Reproduce:</strong> Numbered, detailed steps</li>
+                            <li> <strong>Environment:</strong> OS, browser, version, etc.</li>
+                            <li> <strong>Evidence:</strong> Screenshots, logs, error messages</li>
+                            <li> <strong>Severity:</strong> Is it blocking? Workaround available?</li>
                         </ul>
                     </div>
                 </section>
@@ -1025,12 +1025,12 @@ Describe the tests you ran to verify your changes.
                 <section>
                     <h2>GitHub Communication Tips</h2>
                     <ul class="emoji-list">
-                        <li class="fragment">📢 <strong>Use @mentions wisely:</strong> Don't spam everyone</li>
-                        <li class="fragment">🏷️ <strong>Label issues:</strong> bug, enhancement, help-wanted, etc.</li>
-                        <li class="fragment">📌 <strong>Use GitHub Projects:</strong> Track work visually</li>
-                        <li class="fragment">💬 <strong>Discussions tab:</strong> For questions and ideas</li>
-                        <li class="fragment">🔒 <strong>Draft PRs:</strong> For work-in-progress</li>
-                        <li class="fragment">✍️ <strong>Sign your commits:</strong> Verify authenticity</li>
+                        <li class="fragment"> <strong>Use @mentions wisely:</strong> Don't spam everyone</li>
+                        <li class="fragment"> <strong>Label issues:</strong> bug, enhancement, help-wanted, etc.</li>
+                        <li class="fragment"> <strong>Use GitHub Projects:</strong> Track work visually</li>
+                        <li class="fragment"> <strong>Discussions tab:</strong> For questions and ideas</li>
+                        <li class="fragment"> <strong>Draft PRs:</strong> For work-in-progress</li>
+                        <li class="fragment"> <strong>Sign your commits:</strong> Verify authenticity</li>
                     </ul>
                 </section>
             </section>
@@ -1038,8 +1038,8 @@ Describe the tests you ran to verify your changes.
             <!-- ==================== SECTION 6: BEST PRACTICES ==================== -->
             <section>
                 <section>
-                    <span class="time-badge">⏱️ ~8 min</span>
-                    <h1>⭐ Git Best Practices</h1>
+                    <span class="time-badge"> ~8 min</span>
+                    <h1> Git Best Practices</h1>
                     <p class="subtitle">Level up your Git game</p>
                 </section>
 
@@ -1048,13 +1048,13 @@ Describe the tests you ran to verify your changes.
                     <div class="card">
                         <p>Each commit should be a <strong>single logical change</strong>.</p>
                         <ul class="emoji-list small" style="margin-top: 20px;">
-                            <li>✅ "Add user registration form validation"</li>
-                            <li>✅ "Fix database connection timeout handling"</li>
-                            <li>❌ "Add validation, fix DB timeout, update README, refactor tests"</li>
+                            <li> "Add user registration form validation"</li>
+                            <li> "Fix database connection timeout handling"</li>
+                            <li> "Add validation, fix DB timeout, update README, refactor tests"</li>
                         </ul>
                     </div>
                     <div class="tip fragment" style="margin-top: 30px;">
-                        💡 If your commit message needs "and", it should probably be two commits!
+                         If your commit message needs "and", it should probably be two commits!
                     </div>
                 </section>
 
@@ -1095,11 +1095,11 @@ logs/</code></pre>
                     <div class="card">
                         <h3>Branch Protection Rules</h3>
                         <ul class="emoji-list small" style="margin-top: 15px;">
-                            <li>🔒 Require pull request reviews before merging</li>
-                            <li>✅ Require status checks to pass (CI/CD)</li>
-                            <li>📝 Require signed commits</li>
-                            <li>🚫 Disallow force pushes</li>
-                            <li>👥 Require code owner reviews</li>
+                            <li> Require pull request reviews before merging</li>
+                            <li> Require status checks to pass (CI/CD)</li>
+                            <li> Require signed commits</li>
+                            <li> Disallow force pushes</li>
+                            <li> Require code owner reviews</li>
                         </ul>
                     </div>
                     <p class="small fragment" style="margin-top: 20px;">
@@ -1139,20 +1139,20 @@ logs/</code></pre>
 echo "Running linter..."
 npm run lint
 if [ $? -ne 0 ]; then
-    echo "❌ Linting failed. Please fix errors before committing."
+    echo " Linting failed. Please fix errors before committing."
     exit 1
 fi
 
 echo "Running tests..."
 npm test
 if [ $? -ne 0 ]; then
-    echo "❌ Tests failed. Please fix before committing."
+    echo " Tests failed. Please fix before committing."
     exit 1
 fi
 
-echo "✅ All checks passed!"</code></pre>
+echo " All checks passed!"</code></pre>
                     <div class="tip fragment">
-                        💡 Use <a href="https://github.com/typicode/husky" style="color: #3b82f6;">Husky</a> to manage
+                         Use <a href="https://github.com/typicode/husky" style="color: #3b82f6;">Husky</a> to manage
                         hooks across your team!
                     </div>
                 </section>
@@ -1195,7 +1195,7 @@ m0n1o2p HEAD@{3}: commit: Fix login bug
 # Recover to any previous state
 git reset --hard HEAD@{3}</code></pre>
                     <div class="info fragment">
-                        🛡️ Reflog keeps entries for ~90 days. Your commits are rarely truly lost!
+                         Reflog keeps entries for ~90 days. Your commits are rarely truly lost!
                     </div>
                 </section>
 
@@ -1230,42 +1230,42 @@ git branch -d feature/xyz</code></pre>
 
             <!-- ==================== SUMMARY ==================== -->
             <section>
-                <h2>📝 Today We Learned</h2>
+                <h2> Today We Learned</h2>
                 <div style="text-align: left; max-width: 800px; margin: 0 auto;">
-                    <p class="fragment">✅ <strong>Feature Branches:</strong> Isolate work, name consistently, keep
+                    <p class="fragment"> <strong>Feature Branches:</strong> Isolate work, name consistently, keep
                         updated</p>
-                    <p class="fragment">✅ <strong>Merge Conflicts:</strong> Understand markers, resolve carefully, use
+                    <p class="fragment"> <strong>Merge Conflicts:</strong> Understand markers, resolve carefully, use
                         tools</p>
-                    <p class="fragment">✅ <strong>Rebase:</strong> Clean history, interactive cleanup, never on shared
+                    <p class="fragment"> <strong>Rebase:</strong> Clean history, interactive cleanup, never on shared
                         branches</p>
-                    <p class="fragment">✅ <strong>Cherry Pick:</strong> Selective commit application for hotfixes</p>
-                    <p class="fragment">✅ <strong>GitHub Etiquette:</strong> Good commits, PRs, and reviews</p>
-                    <p class="fragment">✅ <strong>Best Practices:</strong> Aliases, hooks, and recovery commands</p>
+                    <p class="fragment"> <strong>Cherry Pick:</strong> Selective commit application for hotfixes</p>
+                    <p class="fragment"> <strong>GitHub Etiquette:</strong> Good commits, PRs, and reviews</p>
+                    <p class="fragment"> <strong>Best Practices:</strong> Aliases, hooks, and recovery commands</p>
                 </div>
             </section>
 
             <!-- ==================== RESOURCES ==================== -->
             <section>
-                <h2>📚 Resources</h2>
+                <h2> Resources</h2>
                 <ul class="emoji-list" style="font-size: 0.8em;">
-                    <li>📖 <a href="https://git-scm.com/book" style="color: #3b82f6;">Pro Git Book</a> (free online)
+                    <li> <a href="https://git-scm.com/book" style="color: #3b82f6;">Pro Git Book</a> (free online)
                     </li>
-                    <li>🎮 <a href="https://learngitbranching.js.org" style="color: #3b82f6;">Learn Git Branching</a>
+                    <li> <a href="https://learngitbranching.js.org" style="color: #3b82f6;">Learn Git Branching</a>
                         (interactive tutorial)</li>
-                    <li>📋 <a href="https://education.github.com/git-cheat-sheet-education.pdf"
+                    <li> <a href="https://education.github.com/git-cheat-sheet-education.pdf"
                             style="color: #3b82f6;">GitHub Git Cheat Sheet</a></li>
-                    <li>🎥 <a href="https://www.youtube.com/watch?v=RGOj5yH7evk" style="color: #3b82f6;">Git & GitHub
+                    <li> <a href="https://www.youtube.com/watch?v=RGOj5yH7evk" style="color: #3b82f6;">Git & GitHub
                             Crash Course</a></li>
-                    <li>🛠️ <a href="https://ohshitgit.com" style="color: #3b82f6;">Oh Shit, Git!?!</a> (when things go
+                    <li> <a href="https://ohshitgit.com" style="color: #3b82f6;">Oh Shit, Git!?!</a> (when things go
                         wrong)</li>
-                    <li>📝 <a href="https://conventionalcommits.org" style="color: #3b82f6;">Conventional Commits</a>
+                    <li> <a href="https://conventionalcommits.org" style="color: #3b82f6;">Conventional Commits</a>
                     </li>
                 </ul>
             </section>
 
             <!-- ==================== Q&A ==================== -->
             <section>
-                <h1>❓ Questions?</h1>
+                <h1> Questions?</h1>
                 <p class="subtitle">Let's discuss!</p>
                 <div style="margin-top: 60px;">
                     <p style="font-size: 0.6em; color: #71717a;">
@@ -1276,8 +1276,8 @@ git branch -d feature/xyz</code></pre>
 
             <!-- ==================== THANK YOU ==================== -->
             <section>
-                <h1>🙏 Thank You!</h1>
-                <p style="margin-top: 40px;">Happy Git-ing! 🚀</p>
+                <h1> Thank You!</h1>
+                <p style="margin-top: 40px;">Happy Git-ing! </p>
                 <p class="subtitle" style="margin-top: 60px;">
                     Now go forth and commit responsibly.
                 </p>
